@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3_042_WeatherApi</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#000428,#004e92,#000428);
+    color:white;
+}
+
+.container{
+    width:700px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 20px rgba(0,255,255,.2);
+}
+
+h1{
+    text-align:center;
+    color:#00ffff;
+    margin-bottom:20px;
+}
+
+.info{
+    margin-bottom:20px;
+}
+
+.search{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#00bfff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0099ff;
+}
+
+.card{
+    margin-top:20px;
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+}
+
+.card h2{
+    color:#00ffff;
+    margin-bottom:15px;
+}
+
+.result{
+    margin-bottom:12px;
+}
+
+.label{
+    font-weight:bold;
+    color:#00ffff;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌍 Geolocation API</h1>
+
+    <div class="info">
+        <h3>Nama : Nurul Najat Mony</h3>
+        <h3>NIM : 20240140042</h3>
+    </div>
+
+    <div class="search">
+        <input type="text" id="kota" placeholder="Masukkan lokasi">
+        <button onclick="cariLokasi()">Cari</button>
+    </div>
+
+    <div class="card">
+
+        <h2>Hasil</h2>
+
+        <div class="result">
+            <span class="label">Place Name ID :</span>
+            <span id="placeid">-</span>
+        </div>
+
+        <div class="result">
+            <span class="label">Kota :</span>
+            <span id="matching">-</span>
+        </div>
+
+        <div class="result">
+            <span class="label">Type :</span>
+            <span id="type">-</span>
+        </div>
+
+        <div class="result">
+            <span class="label">Koordinat :</span>
+            <span id="coord">-</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function cariLokasi(){
+
+    let kota = $("#kota").val();
+
+    if(kota==""){
+        alert("Masukkan lokasi terlebih dahulu!");
+        return;
+    }
+
+    let url =
+    "https://api.maptiler.com/geocoding/" +
+    kota +
+    ".json?key=qj74w6HWsQAyVFksceh5";
+
+    $.ajax({
+
+        url:url,
+        method:"GET",
+
+        success:function(data){
+
+            console.log(data);
+
+            $("#placeid").html(
+                data.features[0].place_name
+            );
+
+            $("#matching").html(
+                data.features[0].matching_text ||
+                data.features[0].place_name
+            );
+
+            $("#type").html(
+                data.features[0].place_type[0]
+            );
+
+            $("#coord").html(
+                data.features[0].center[1] +
+                ", " +
+                data.features[0].center[0]
+            );
+
+        },
+
+        error:function(){
+            alert("Lokasi tidak ditemukan!");
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
